@@ -1,139 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALI - PUBG MOBILE | Play Game</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<title>ALI - PUBG MOBILE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#0b0e13;color:#fff}
-a{text-decoration:none;color:#fff}
-nav{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(0,0,0,.85);border-bottom:1px solid #222}
-.logo{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700}
+nav{display:flex;justify-content:space-between;padding:15px 5%;background:#000}
+.logo{font-size:28px;font-weight:900}
 .logo span{color:#f5b301}
-.btn{background:#f5b301;color:#000;padding:11px 20px;border-radius:6px;font-weight:800;border:none;cursor:pointer}
-.hero{min-height:95vh;display:flex;align-items:center;padding:110px 5% 40px;background:linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.45)),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&q=80') center/cover}
-.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(55px,9vw,90px);line-height:.95;text-transform:uppercase}
+.btn{background:#f5b301;color:#000;padding:11px 18px;border-radius:6px;font-weight:900;border:none}
+.hero{padding:100px 5% 50px;background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.4)),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&q=80') center/cover}
+.hero h1{font-size:60px;line-height:1;text-transform:uppercase}
 .hero h1 span{color:#f5b301}
-.hero p{color:#c8cdd5;margin:14px 0;max-width:500px;line-height:1.6}
-.section{padding:50px 5%}
-.section h2{font-family:'Oswald',sans-serif;font-size:34px;text-transform:uppercase}
-.section h2 span{color:#f5b301}
-/* GAME BOX */
-#gameBox{background:#141922;border:2px solid #f5b301;border-radius:18px;overflow:hidden;margin-top:20px}
-#gameHeader{display:flex;justify-content:space-between;padding:14px 16px;background:#000;font-weight:800}
-#gameHeader span{color:#f5b301}
-#gameArea{position:relative;width:100%;height:420px;background:url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=1000&q=80') center/cover;overflow:hidden;touch-action:none}
-.enemy{position:absolute;width:64px;height:64px;border-radius:50%;background:#e63946;border:3px solid #fff;display:grid;place-items:center;font-size:30px;cursor:pointer;animation:pop .25s}
-@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
-#crosshair{position:absolute;pointer-events:none;font-size:28px;display:none}
-#startBtn{width:100%;padding:16px;background:#f5b301;border:none;font-weight:900;font-size:18px;cursor:pointer}
-#result{text-align:center;padding:16px;font-weight:800;font-size:18px;display:none;background:#000}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
-.card{background:#141922;border:1px solid #232a35;border-radius:14px;padding:18px}
-.card h3{font-family:'Oswald',sans-serif}
-.card p{color:#9aa3ad;font-size:13px;margin-top:6px}
-footer{padding:25px;text-align:center;color:#777;font-size:13px;border-top:1px solid #222}
+.hero p{color:#ccc;margin:12px 0;max-width:500px}
+.box{margin:30px 5%;background:#141922;border:2px solid #f5b301;border-radius:16px;overflow:hidden}
+.head{display:flex;justify-content:space-between;padding:13px;background:#000;font-weight:800}
+.head span{color:#f5b301}
+#area{position:relative;height:380px;background:url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=1000&q=80') center/cover;overflow:hidden}
+.enemy{position:absolute;width:60px;height:60px;border-radius:50%;background:#e63946;border:3px solid #fff;display:grid;place-items:center;font-size:28px;cursor:pointer}
+#start{width:100%;padding:15px;background:#f5b301;border:none;font-weight:900;font-size:18px}
+#res{text-align:center;padding:14px;font-weight:800;display:none;background:#000}
+.cards{margin:20px 5%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#141922;padding:15px;border-radius:12px}
+.card p{color:#999;font-size:13px}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="logo">ALI <span>GAMING</span></div>
-  <button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">▶ PLAY NOW</button>
-</nav>
+<nav><div class="logo">ALI <span>GAMING</span></div><button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">▶ PLAY</button></nav>
 
-<section class="hero">
-  <div>
-    <span style="background:#e63946;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800">🔥 ALI GAMING • SEASON 2026 LIVE</span>
-    <h1>ALI<br><span>PUBG MOBILE</span></h1>
-    <p>Welcome to ALI Gaming! Ab sirf dekho nahi, neeche jaake <b>KHELLO BHI!</b> Dushman ko tap karke maaro aur Chicken Dinner jeeto.</p>
-    <br>
-    <button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">▶ PLAY WITH ALI</button>
-  </div>
-</section>
+<div class="hero">
+<span style="background:#e63946;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">🔥 ALI GAMING • LIVE</span>
+<h1>ALI<br><span>PUBG MOBILE</span></h1>
+<p>Ab sirf dekho nahi, neeche jaake KHELLO BHI! Dushman ko tap karo aur Chicken Dinner jeeto.</p><br>
+<button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">▶ PLAY WITH ALI</button>
+</div>
 
-<section class="section" id="game">
-  <h2>🎮 ALI MINI <span>BATTLEGROUND</span></h2>
-  <p style="color:#9aa3ad;margin-top:6px">30 second me jitne dushman maar sakte ho maaro! 10 kill = CHICKEN DINNER 🍗</p>
+<div id="game" style="padding:10px 5%"><h2 style="font-size:30px">🎮 ALI MINI BATTLEGROUND</h2><p style="color:#999">30 second me 10 kills karo = CHICKEN DINNER 🍗</p></div>
 
-  <div id="gameBox">
-    <div id="gameHeader">
-      <div>🏆 SCORE: <span id="score">0</span></div>
-      <div>⏰ TIME: <span id="time">30</span>s</div>
-      <div>🎯 KILLS: <span id="kills">0</span>/10</div>
-    </div>
-    <div id="gameArea">
-      <div style="position:absolute;top:40%;left:0;right:0;text-align:center;font-weight:800;font-size:22px;text-shadow:0 2px 10px #000" id="gameMsg">START dabao aur khelna shuru karo! 🔫</div>
-    </div>
-    <button id="startBtn" onclick="startGame()">▶ START GAME</button>
-    <div id="result"></div>
-  </div>
+<div class="box">
+<div class="head"><div>SCORE: <span id="s">0</span></div><div>TIME: <span id="t">30</span>s</div><div>KILLS: <span id="k">0</span>/10</div></div>
+<div id="area"><div id="msg" style="text-align:center;padding-top:150px;font-weight:800;font-size:20px">START dabao aur khelo! 🔫</div></div>
+<button id="start" onclick="start()">▶ START GAME</button>
+<div id="res"></div>
+</div>
 
-  <div class="cards">
-    <div class="card"><h3>🏆 CHICKEN DINNER</h3><p>10 kills karo aur Winner Winner Chicken Dinner jeeto!</p></div>
-    <div class="card"><h3>🔫 FAST TAP</h3><p>Enemy red circle me aate hi jaldi tap karo.</p></div>
-    <div class="card"><h3>👑 ALI • OP</h3><p>High score banao aur ALI ki squad me join karo.</p></div>
-  </div>
-</section>
+<div class="cards">
+<div class="card"><b>🏆 CHICKEN DINNER</b><p>10 kills = Winner!</p></div>
+<div class="card"><b>👑 ALI • OP</b><p>High score banao!</p></div>
+</div>
 
-<footer><b style="color:#fff">ALI GAMING</b> - Fan Made Demo<br>© 2026 ALI GAMING • Made in Pakistan</footer>
+<footer><b style="color:#fff">ALI GAMING</b><br>© 2026 ALI GAMING • Pakistan</footer>
 
 <script>
-let score=0, kills=0, timeLeft=30, gameInterval, spawnInterval, playing=false;
-let area=document.getElementById('gameArea');
-let msg=document.getElementById('gameMsg');
-
-function startGame(){
-  score=0; kills=0; timeLeft=30; playing=true;
-  document.getElementById('score').innerText=0;
-  document.getElementById('kills').innerText=0;
-  document.getElementById('time').innerText=30;
-  document.getElementById('result').style.display='none';
-  document.getElementById('startBtn').innerText='GAME CHAL RAHA HAI...';
-  msg.style.display='none';
-  area.innerHTML='';
-  clearInterval(gameInterval); clearInterval(spawnInterval);
-  spawnInterval=setInterval(spawnEnemy, 700);
-  gameInterval=setInterval(()=>{
-    timeLeft--;
-    document.getElementById('time').innerText=timeLeft;
-    if(timeLeft<=0 || kills>=10){ endGame(); }
-  },1000);
+let sc=0,kl=0,ti=30,gi,si,play=false;
+let area=document.getElementById('area');
+function start(){
+sc=0;kl=0;ti=30;play=true;
+document.getElementById('s').innerText=0;
+document.getElementById('k').innerText=0;
+document.getElementById('t').innerText=30;
+document.getElementById('res').style.display='none';
+document.getElementById('start').innerText='GAME CHAL RAHA HAI...';
+area.innerHTML='';
+clearInterval(gi);clearInterval(si);
+si=setInterval(spawn,700);
+gi=setInterval(()=>{ti--;document.getElementById('t').innerText=ti;if(ti<=0||kl>=10)end();},1000);
 }
-function spawnEnemy(){
-  if(!playing) return;
-  let e=document.createElement('div');
-  e.className='enemy';
-  e.innerText=['💀','👾','🎯','😈'][Math.floor(Math.random()*4)];
-  e.style.left=Math.random()*(area.clientWidth-70)+'px';
-  e.style.top=Math.random()*(area.clientHeight-70)+'px';
-  e.onclick=()=>{
-    if(!playing) return;
-    score+=100; kills++;
-    document.getElementById('score').innerText=score;
-    document.getElementById('kills').innerText=kills;
-    e.remove();
-    if(kills>=10) endGame();
-  };
-  area.appendChild(e);
-  setTimeout(()=>{ if(e.parentNode) e.remove(); },1400);
+function spawn(){
+if(!play)return;
+let e=document.createElement('div');e.className='enemy';
+e.innerText=['💀','👾','🎯','😈'][Math.floor(Math.random()*4)];
+e.style.left=Math.random()*(area.clientWidth-65)+'px';
+e.style.top=Math.random()*(area.clientHeight-65)+'px';
+e.onclick=()=>{if(!play)return;sc+=100;kl++;document.getElementById('s').innerText=sc;document.getElementById('k').innerText=kl;e.remove();if(kl>=10)end();};
+area.appendChild(e);setTimeout(()=>{if(e.parentNode)e.remove();},1400);
 }
-function endGame(){
-  playing=false;
-  clearInterval(gameInterval); clearInterval(spawnInterval);
-  area.innerHTML='';
-  document.getElementById('startBtn').innerText='▶ PLAY AGAIN';
-  let r=document.getElementById('result');
-  r.style.display='block';
-  if(kills>=10){
-    r.innerHTML='🏆 WINNER WINNER CHICKEN DINNER! 🍗<br>ALI • OP - Tum jeet gaye! Score: '+score;
-    r.style.color='#f5b301';
-  } else {
-    r.innerHTML='Game Over! Tumne '+kills+' kills kiye. Score: '+score+'<br>Dobara try karo, ALI ban na hai to 10 kills chahiye!';
-    r.style.color='#fff';
-  }
+function end(){
+play=false;clearInterval(gi);clearInterval(si);area.innerHTML='';
+document.getElementById('start').innerText='▶ PLAY AGAIN';
+let r=document.getElementById('res');r.style.display='block';
+if(kl>=10){r.innerHTML='🏆 WINNER WINNER CHICKEN DINNER! 🍗<br>Score: '+sc;r.style.color='#f5b301';}
+else{r.innerHTML='Game Over! Kills: '+kl+' Score: '+sc+'<br>10 kills chahiye jeetne ke liye!';r.style.color='#fff';}
 }
 </script>
 </body>
