@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080e20">
+<title>ALI — Offline Battle Game</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#080e20;color:#f4f5fa;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+button{border:0;border-radius:8px;padding:13px 22px;font-weight:800;letter-spacing:.7px;background:#d6b978;color:#111827}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#17223b 0%,#0b1225 48%,#070c19 100%);padding:22px;text-align:center}
+.logos{width:min(100%,1080px);display:flex;justify-content:space-around;align-items:center;gap:30px;margin-bottom:95px}
+.logo{font-weight:900;letter-spacing:1px;line-height:1.05;color:#e9eaf2;text-shadow:0 2px 16px #6877ff55;font-size:clamp(19px,4vw,38px)}
+.logo small{display:block;font-size:.43em;letter-spacing:5px;margin-top:8px;color:#c8b47c}
+.infinite{color:#9a7cff;font-size:1.8em;vertical-align:middle}
+.bolt{display:inline-grid;place-items:center;width:70px;height:70px;border:3px solid #bca36d;border-radius:50%;font-size:40px;color:#d6c18c;margin-right:12px}
+#loadingText{font-size:18px;color:#9aa4bb;margin-bottom:18px}
+.track{width:min(360px,80vw);height:5px;background:#263149;border-radius:9px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#7d6bff,#e2c17c);transition:width .2s}
+#percent{font-size:12px;color:#8490a9;margin-top:9px}
+#enter{display:none;margin-top:25px;min-width:180px}
+.legal{position:absolute;bottom:20px;max-width:95%;font-size:11px;line-height:1.6;color:#56617a}
+#gameScreen{display:none;position:fixed;inset:0;background:#101a1b;flex-direction:column;align-items:center}
+.top{width:100%;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:#0a1020;color:#f2d18a;font-weight:bold}
+#arena{display:block;width:min(100vw,900px);height:auto;max-height:calc(100vh - 145px);background:#49633c;touch-action:none;border:1px solid #8b7952}
+.hud{display:flex;gap:18px;font-size:14px;color:#fff}
+.controls{width:min(100%,900px);display:flex;justify-content:space-between;align-items:center;padding:8px 18px}
+.pad{display:grid;grid-template-columns:48px 48px 48px;gap:4px}
+.pad button{padding:12px 0;background:#26364c;color:white;border:1px solid #61718a;touch-action:none}
+.pad .blank{visibility:hidden}
+#fire{width:78px;height:78px;border-radius:50%;background:#b82d32;color:white;border:3px solid #f3b1a6}
+#restart{background:#8b9bb5;color:#101827;padding:9px 12px}
+.hint{font-size:11px;color:#9ca8b9;margin:0 0 5px}
+@media(min-width:700px){.logos{margin-bottom:110px}.legal{font-size:12px}}
+</style>
+</head>
+<body>
+<section id="splash">
+  <div class="logos">
+    <div class="logo">ALI<br><span class="infinite">✦</span> GAMING</div>
+    <div class="logo"><span class="bolt">A</span> ALI<small>BATTLE ARENA</small></div>
+  </div>
+  <div id="loadingText">Starting ALI BATTLE ARENA...</div>
+  <div class="track"><div id="bar"></div></div>
+  <div id="percent">0%</div>
+  <button id="enter">ENTER BATTLE</button>
+  <div class="legal">ALI GAMING • OFFLINE BROWSER GAME • Independent fan-made project.</div>
+</section>
+
+<section id="gameScreen">
+  <div class="top">
+    <span>⚔ ALI BATTLE ARENA</span>
+    <div class="hud"><span>HP: <b id="hp">100</b></span><span>KILLS: <b id="kills">0</b></span></div>
+    <button id="restart">RESTART</button>
+  </div>
+  <canvas id="arena" width="800" height="500"></canvas>
+  <div class="controls">
+    <div class="pad">
+      <span class="blank"></span><button data-dir="up">▲</button><span class="blank"></span>
+      <button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+    </div>
+    <button id="fire">FIRE</button>
+  </div>
+  <p class="hint">Move with arrow buttons or WASD • Tap FIRE to shoot</p>
+</section>
+<script>
+const splash=document.getElementById('splash'), gameScreen=document.getElementById('gameScreen');
+const bar=document.getElementById('bar'),percent=document.getElementById('percent'),enter=document.getElementById('enter');
+let load=0;
+const loader=setInterval(()=>{load=Math.min(100,load+Math.ceil(Math.random()*8));bar.style.width=load+'%';percent.textContent=load+'%';if(load>=100){clearInterval(loader);document.getElementById('loadingText').textContent='READY FOR BATTLE';enter.style.display='inline-block';}},180);
+enter.onclick=()=>{splash.style.display='none';gameScreen.style.display='flex';startGame();};
+
+const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height;
+let player,enemies,shots,keys={},health,kills,active=false,lastSpawn=0,raf;
+function startGame(){cancelAnimationFrame(raf);player={x:W/2,y:H/2,r:15,speed:3.1};enemies=[];shots=[];health=100;kills=0;lastSpawn=0;active=true;updateHud();raf=requestAnimationFrame(frame);}
+function updateHud(){document.getElementById('hp').textContent=Math.max(0,Math.ceil(health));document.getElementById('kills').textContent=kills;}
+function fire(){if(!active||!enemies.length)return;let target=enemies.reduce((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)<Math.hypot(b.x-player.x,b.y-player.y)?a:b);let a=Math.atan2(target.y-player.y,target.x-player.x);shots.push({x:player.x,y:player.y,vx:Math.cos(a)*8,vy:Math.sin(a)*8});}
+function frame(t){if(!active)return;ctx.clearRect(0,0,W,H);
+ctx.fillStyle='#526f43';ctx.fillRect(0,0,W,H);
+ctx.strokeStyle='#668354';ctx.lineWidth=1;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+[[65,65,115,75],[585,335,145,90],[340,35,85,65],[110,355,95,80]].forEach(([x,y,w,h])=>{ctx.fillStyle='#77766a';ctx.fillRect(x,y,w,h);ctx.fillStyle='#4b4b45';ctx.fillRect(x+8,y+8,w-16,h-16)});
+let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0),d=Math.hypot(dx,dy)||1;player.x=Math.max(18,Math.min(W-18,player.x+dx/d*player.speed));player.y=Math.max(18,Math.min(H-18,player.y+dy/d*player.speed));
+ctx.fillStyle='#187fe0';ctx.beginPath();ctx.arc(player.x,player.y,player.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d8eaff';ctx.fillRect(player.x-4,player.y-5,8,10);
+lastSpawn++;if(lastSpawn>65&&enemies.length<9){lastSpawn=0;let side=Math.floor(Math.random()*4);enemies.push({x:side===0?0:side===1?W:Math.random()*W,y:side===2?0:side===3?H:Math.random()*H,r:14});}
+for(let i=enemies.length-1;i>=0;i--){let e=enemies[i],a=Math.atan2(player.y-e.y,player.x-e.x);e.x+=Math.cos(a)*.85;e.y+=Math.sin(a)*.85;ctx.fillStyle='#c83c37';ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f6d7bd';ctx.fillRect(e.x-4,e.y-5,8,5);if(Math.hypot(e.x-player.x,e.y-player.y)<27){health-=.12;}}
+for(let i=shots.length-1;i>=0;i--){let s=shots[i];s.x+=s.vx;s.y+=s.vy;ctx.fillStyle='#ffe36a';ctx.beginPath();ctx.arc(s.x,s.y,5,0,7);ctx.fill();let hit=-1;for(let j=0;j<enemies.length;j++)if(Math.hypot(s.x-enemies[j].x,s.y-enemies[j].y)<19){hit=j;break;}if(hit>=0){enemies.splice(hit,1);shots.splice(i,1);kills++;}else if(s.x<0||s.x>W||s.y<0||s.y>H)shots.splice(i,1);}
+updateHud();if(health<=0){active=false;ctx.fillStyle='#07101dcc';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 42px Arial';ctx.fillText('BATTLE OVER',W/2,H/2-10);ctx.font='22px Arial';ctx.fillText('Kills: '+kills+'  •  Tap RESTART',W/2,H/2+32);return;}raf=requestAnimationFrame(frame);}
+document.getElementById('restart').onclick=startGame;
+document.getElementById('fire').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
+document.querySelectorAll('[data-dir]').forEach(b=>{let k=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.up=true;if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft')keys.left=true;if(k==='d'||k==='arrowright')keys.right=true;if(k===' ')fire()});
+window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.up=false;if(k==='s'||k==='arrowdown')keys.down=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false});
+</script>
+</body>
+</html>
