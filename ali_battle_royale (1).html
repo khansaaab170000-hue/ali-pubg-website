@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d12">
+<title>ALI BATTLE ROYALE</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d12;color:#fff;font-family:Arial,sans-serif;touch-action:none}
+#menu{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:radial-gradient(ellipse at center,#26394a 0%,#101b28 48%,#070b12 100%)}
+.brand{font-weight:900;font-size:clamp(34px,9vw,72px);letter-spacing:3px;text-shadow:0 4px 22px #000}.brand span{color:#d9b66e}
+.sub{color:#aeb9c5;letter-spacing:4px;font-size:12px;margin:8px 0 35px}
+#start{font-size:18px;padding:16px 42px;background:linear-gradient(#e8ca86,#a77d39);color:#15191d;border:1px solid #f6dfaa;border-radius:3px;font-weight:900;letter-spacing:2px}
+.note{font-size:11px;color:#8794a2;max-width:430px;line-height:1.6;margin-top:25px}
+#game{display:none;position:fixed;inset:0;background:#111}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;top:0;left:0;right:0;padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 2px 4px #000;font-weight:bold}
+.pill{background:#071019bb;border:1px solid #a9b6c455;padding:8px 11px;border-radius:4px;font-size:13px}
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
+#tip{position:absolute;bottom:105px;left:0;right:0;text-align:center;color:#ffffffaa;font-size:11px;text-shadow:0 2px 4px #000;pointer-events:none}
+#mobile{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}
+#stick,#actions{pointer-events:auto}
+#stick{width:128px;height:128px;border-radius:50%;background:#dce8f322;border:2px solid #dce8f366;position:relative}
+#nub{position:absolute;width:48px;height:48px;left:38px;top:38px;border-radius:50%;background:#dce8f388;border:2px solid #fff9}
+#actions{display:flex;gap:10px;align-items:end}
+.action{width:68px;height:68px;border-radius:50%;background:#9d2828dd;border:2px solid #ffd0c0;color:white;font-weight:900;font-size:11px}
+#reload{background:#273b51dd;border-color:#d5e4f2}
+#desktop{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:10px;color:#ffffff88;pointer-events:none;white-space:nowrap}
+#end{display:none;position:absolute;inset:0;background:#05090dcc;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#end h1{font-size:42px;margin:0 0 8px;color:#e4c17c}
+#end button{padding:13px 30px;background:#d7b875;border:0;font-weight:bold;margin-top:15px}
+@media(min-width:800px){#mobile{opacity:.75}#tip{bottom:20px}}
+</style>
+</head>
+<body>
+<div id="menu">
+ <div class="brand">ALI <span>BATTLE</span></div>
+ <div class="sub">OFFLINE BATTLE ROYALE</div>
+ <button id="start">DEPLOY</button>
+ <div class="note">Fan-made offline browser shooter. Original game inspired by battle royale games; not an official PUBG MOBILE product. Mobile: drag the left pad to move, FIRE to shoot. Desktop: WASD to move, mouse to aim, click to fire.</div>
+</div>
+<div id="game">
+ <canvas id="view"></canvas>
+ <div id="hud"><div class="pill">❤️ <span id="health">100</span></div><div class="pill">ALI BATTLE ROYALE</div><div class="pill">☠ <span id="kills">0</span> &nbsp;|&nbsp; AMMO <span id="ammo">30</span></div></div>
+ <div id="cross">+</div><div id="tip">Find enemies • Aim at them • FIRE</div>
+ <div id="mobile"><div id="stick"><div id="nub"></div></div><div id="actions"><button class="action" id="reload">RELOAD</button><button class="action" id="fire">FIRE</button></div></div>
+ <div id="desktop">WASD MOVE · MOUSE AIM · CLICK FIRE · R RELOAD</div>
+ <div id="end"><h1>ELIMINATED</h1><div id="final"></div><button id="again">PLAY AGAIN</button></div>
+</div>
+<script>
+(()=>{
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d');
+const menu=document.getElementById('menu'),game=document.getElementById('game');
+const healthEl=document.getElementById('health'),killsEl=document.getElementById('kills'),ammoEl=document.getElementById('ammo');
+let W=innerWidth,H=innerHeight,depth=[],running=false,last=0,player,enemies=[],kills=0,ammo=30,reloadTimer=0,fireFlash=0,damageFlash=0;
+const map=[
+"111111111111111111",
+"100000000000000001",
+"102000001000300001",
+"100000001000000001",
+"100300000000200001",
+"100000000000000001",
+"111001111110011101",
+"100000000000000001",
+"102000300000000001",
+"100000000000200001",
+"100000000000000001",
+"100011100111000001",
+"100000000000000001",
+"100200000003000001",
+"100000000000000001",
+"111111111111111111"
+];
+const MW=map[0].length,MH=map.length;
+function wall(x,y){let a=Math.floor(x),b=Math.floor(y);return a<0||b<0||a>=MW||b>=MH||map[b][a]!=='0';}
+function resize(){W=canvas.width=Math.max(320,innerWidth);H=canvas.height=Math.max(320,innerHeight);depth=new Array(W)}
+addEventListener('resize',resize);resize();
+let keys={},joy={x:0,y:0},yaw=0,mouseDown=false;
+function reset(){player={x:2.5,y:2.5,a:.25,hp:100};enemies=[];kills=0;ammo=30;reloadTimer=0;for(let i=0;i<9;i++){let x,y,tries=0;do{x=2+Math.random()*(MW-4);y=2+Math.random()*(MH-4);tries++}while((wall(x,y)||Math.hypot(x-player.x,y-player.y)<4)&&tries<100);enemies.push({x,y,hp:2,alive:true,attack:0});}updateHud();running=true;document.getElementById('end').style.display='none';last=0;requestAnimationFrame(loop);}
+function updateHud(){healthEl.textContent=Math.max(0,Math.ceil(player.hp));killsEl.textContent=kills;ammoEl.textContent=ammo;}
+function cast(angle){let sin=Math.sin(angle),cos=Math.cos(angle),dist=0,hit=0,side=0;while(dist<22){dist+=.025;let x=player.x+cos*dist,y=player.y+sin*dist;if(wall(x,y)){hit=map[Math.max(0,Math.min(MH-1,Math.floor(y)))][Math.max(0,Math.min(MW-1,Math.floor(x)))];side=Math.abs((x-Math.floor(x))-.5)>Math.abs((y-Math.floor(y))-.5)?0:1;break;}}return {dist,hit,side};}
+function drawWorld(){
+let horizon=H*.49;
+let sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,'#91a8b0');sky.addColorStop(1,'#d0c8a7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,horizon);
+let floor=ctx.createLinearGradient(0,horizon,0,H);floor.addColorStop(0,'#65704b');floor.addColorStop(1,'#263b2d');ctx.fillStyle=floor;ctx.fillRect(0,horizon,W,H-horizon);
+for(let y=0;y<14;y++){let yy=horizon+(H-horizon)*(y/14)**2;ctx.strokeStyle='rgba(20,30,18,.17)';ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W,yy);ctx.stroke();}
+for(let x=0;x<W;x+=3){let ray=player.a+(x/W-.5)*1.05;let hit=cast(ray);let corrected=hit.dist*Math.cos(ray-player.a);depth[x]=corrected;let height=Math.min(H,H/(corrected+.001)*.83);let top=horizon-height/2;let base=hit.hit==='2'?'#77786a':hit.hit==='3'?'#6e5945':'#777d76';let shade=Math.max(.28,1-corrected/13)*(hit.side?.78:1);ctx.fillStyle=shadeColor(base,shade);ctx.fillRect(x,top,4,height);
+let brick= Math.floor((top+height*.5)/22)%2===0;ctx.fillStyle='rgba(20,25,25,.18)';if(brick)ctx.fillRect(x,top+height*.33,4,2);
+}
+}
+function shadeColor(hex,s){let n=parseInt(hex.slice(1),16),r=Math.floor((n>>16)*s),g=Math.floor(((n>>8)&255)*s),b=Math.floor((n&255)*s);return `rgb(${r},${g},${b})`;}
+function drawSprites(){
+let sprites=[];
+enemies.forEach(e=>{if(e.alive){let dx=e.x-player.x,dy=e.y-player.y,dist=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)-player.a;while(ang>Math.PI)ang-=Math.PI*2;while(ang<-Math.PI)ang+=Math.PI*2;if(Math.abs(ang)<.8)sprites.push({e,dist,ang});}});
+sprites.sort((a,b)=>b.dist-a.dist);
+for(let s of sprites){let sx=W/2+Math.tan(s.ang)*W*.95, size=Math.min(H,H/(s.dist+.1)*.62),sy=H*.49-size*.48;if(sx<0||sx>W)continue;let col=Math.floor(sx);if(depth[Math.max(0,Math.min(W-1,col))]<s.dist-.2)continue;
+ctx.fillStyle='#171b1d';ctx.fillRect(sx-size*.18,sy+size*.65,size*.36,size*.34);
+ctx.fillStyle='#4b5c4c';ctx.fillRect(sx-size*.25,sy+size*.25,size*.5,size*.48);
+ctx.fillStyle='#c18c69';ctx.beginPath();ctx.arc(sx,sy+size*.16,size*.14,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#272b2c';ctx.fillRect(sx-size*.2,sy+size*.08,size*.4,size*.07);
+ctx.fillStyle='#bd2626';ctx.fillRect(sx-size*.24,sy-9,size*.48,4);ctx.fillStyle='#6fdb73';ctx.fillRect(sx-size*.24,sy-9,size*.48*(s.e.hp/2),4);
+}
+}
+function drawGun(){let x=W*.68,y=H*.88;ctx.save();ctx.translate(x,y);ctx.fillStyle='#171a1d';ctx.beginPath();ctx.moveTo(-W*.035,H*.13);ctx.lineTo(-W*.025,-H*.07);ctx.lineTo(W*.01,-H*.13);ctx.lineTo(W*.035,-H*.11);ctx.lineTo(W*.04,H*.13);ctx.fill();ctx.fillStyle='#555b5b';ctx.fillRect(-W*.012,-H*.17,W*.024,H*.18);ctx.fillStyle='#202326';ctx.fillRect(-W*.018,-H*.07,W*.036,H*.14);if(fireFlash>0){ctx.fillStyle='#ffd36a';ctx.beginPath();ctx.arc(0,-H*.19,12+Math.random()*10,0,7);ctx.fill();fireFlash--;}ctx.restore();}
+function drawDamage(){if(damageFlash>0){ctx.fillStyle=`rgba(180,15,15,${damageFlash/30*.28})`;ctx.fillRect(0,0,W,H);damageFlash--;}}
+function loop(t){if(!running)return;let dt=Math.min((t-last)/16||1,2);last=t;
+let turn=(keys.left?-1:0)+(keys.right?1:0);player.a+=turn*.045*dt;
+let forward=(keys.up?1:0)-(keys.down?1:0)+(-joy.y),strafe=joy.x;
+let nx=player.x+(Math.cos(player.a)*forward-Math.sin(player.a)*strafe)*.055*dt,ny=player.y+(Math.sin(player.a)*forward+Math.cos(player.a)*strafe)*.055*dt;
+if(!wall(nx,player.y))player.x=nx;if(!wall(player.x,ny))player.y=ny;
+if(reloadTimer>0){reloadTimer-=dt;if(reloadTimer<=0)ammo=30;}
+enemies.forEach(e=>{if(!e.alive)return;let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy);if(d>1.1){let nx=e.x+dx/d*.009*dt,ny=e.y+dy/d*.009*dt;if(!wall(nx,e.y))e.x=nx;if(!wall(e.x,ny))e.y=ny;}else{e.attack+=dt;if(e.attack>22){player.hp-=4;e.attack=0;damageFlash=25;updateHud();}}});
+drawWorld();drawSprites();drawGun();drawDamage();
+if(player.hp<=0){running=false;document.getElementById('final').textContent='You eliminated '+kills+' enemies';document.getElementById('end').style.display='flex';return;}
+requestAnimationFrame(loop);}
+function shoot(){if(!running||ammo<=0||reloadTimer>0)return;ammo--;fireFlash=4;let best=null,bestD=99;for(let e of enemies){if(!e.alive)continue;let dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)-player.a;while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;if(Math.abs(a)<.075&&d<bestD){let h=cast(Math.atan2(dy,dx));if(h.dist>d-.35){best=e;bestD=d;}}}if(best){best.hp--;if(best.hp<=0){best.alive=false;kills++;}}updateHud();}
+function reload(){if(ammo<30&&reloadTimer<=0)reloadTimer=75;}
+document.getElementById('start').onclick=()=>{menu.style.display='none';game.style.display='block';reset();};
+document.getElementById('again').onclick=reset;
+document.getElementById('fire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});
+document.getElementById('reload').onclick=reload;
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w')keys.up=1;if(k==='s')keys.down=1;if(k==='a')keys.left=1;if(k==='d')keys.right=1;if(k==='r')reload();if(k===' ')shoot();});
+addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w')keys.up=0;if(k==='s')keys.down=0;if(k==='a')keys.left=0;if(k==='d')keys.right=0;});
+canvas.addEventListener('click',()=>{if(innerWidth>700)shoot()});
+const stick=document.getElementById('stick'),nub=document.getElementById('nub');let stickId=null;
+stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(stickId);moveStick(e)});
+stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e)});
+function moveStick(e){let r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,m=Math.hypot(dx,dy),max=42;if(m>max){dx=dx/m*max;dy=dy/m*max;}joy.x=dx/max;joy.y=dy/max;nub.style.transform=`translate(${dx}px,${dy}px)`;}
+function stopStick(){stickId=null;joy.x=joy.y=0;nub.style.transform='translate(0,0)';}
+stick.addEventListener('pointerup',stopStick);stick.addEventListener('pointercancel',stopStick);
+})();
+</script>
+</body></html>
