@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI - PUBG MOBILE | Ali Gaming Official</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0b0e13;color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:#fff}
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);border-bottom:1px solid #222}
+.logo{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;letter-spacing:2px}
+.logo span{color:#f5b301}
+.menu{display:flex;gap:28px;font-weight:600;font-size:14px}
+.menu a:hover{color:#f5b301}
+.btn{background:#f5b301;color:#000;padding:11px 22px;border-radius:6px;font-weight:800;font-size:14px;border:none;cursor:pointer}
+.btn:hover{background:#ffc82e}
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 5% 60px;background:linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.15) 100%),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&q=80') center/cover}
+.hero-content{max-width:650px}
+.badge{display:inline-block;background:#e63946;color:#fff;padding:7px 15px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(55px,9vw,95px);line-height:.95;margin:18px 0 12px;text-transform:uppercase}
+.hero h1 span{color:#f5b301}
+.hero p{color:#c8cdd5;font-size:16px;line-height:1.6;max-width:520px}
+.hero-btns{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn-dark{background:#1c222c;color:#fff;padding:13px 22px;border-radius:6px;font-weight:700;border:1px solid #333;cursor:pointer}
+.stats{display:flex;gap:40px;margin-top:40px}
+.stats b{font-size:24px;display:block}
+.stats small{color:#9aa3ad}
+.section{padding:70px 5%}
+.section h2{font-family:'Oswald',sans-serif;font-size:38px;text-transform:uppercase;margin-bottom:8px}
+.section h2 span{color:#f5b301}
+.sub{color:#9aa3ad;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#141922;border:1px solid #232a35;border-radius:16px;overflow:hidden;transition:.3s;cursor:pointer}
+.card:hover{transform:translateY(-6px);border-color:#f5b301}
+.card img{width:100%;height:170px;object-fit:cover}
+.card-body{padding:18px}
+.card-body h3{font-family:'Oswald',sans-serif;font-size:22px}
+.card-body p{color:#9aa3ad;font-size:13px;margin:8px 0 14px;line-height:1.5}
+.tag{font-size:11px;background:#222a36;padding:5px 10px;border-radius:20px;font-weight:700}
+.download{margin:0 5% 70px;background:#f5b301;color:#000;border-radius:20px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.download h3{font-family:'Oswald',sans-serif;font-size:32px;text-transform:uppercase;line-height:1}
+.download p{font-weight:600;opacity:.8;margin-top:6px}
+.download button{background:#000;color:#fff;border:none;padding:14px 24px;border-radius:8px;font-weight:800;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#12161e;border-radius:14px;overflow:hidden}
+th,td{padding:15px;text-align:left;font-size:14px}
+th{background:#1a2029;color:#f5b301}
+tr{border-bottom:1px solid #222}
+.rank{width:36px;height:36px;background:#f5b301;color:#000;display:grid;place-items:center;border-radius:50%;font-weight:800}
+footer{padding:30px 5%;border-top:1px solid #222;text-align:center;color:#777;font-size:13px}
+footer b{color:#fff}
+@media(max-width:700px){.menu{display:none}.stats{gap:20px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ALI <span>GAMING</span></div>
+  <div class="menu">
+    <a href="#">HOME</a>
+    <a href="#modes">MODES</a>
+    <a href="#maps">MAPS</a>
+    <a href="#rank">RANK</a>
+    <a href="#events">EVENTS</a>
+  </div>
+  <button class="btn" onclick="downloadApp()">JOIN ALI</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="badge">🔥 ALI GAMING • SEASON 2026 LIVE</span>
+    <h1>ALI<br><span>PUBG MOBILE</span></h1>
+    <p>Welcome to ALI Gaming! Pakistan ka No.1 PUBG player. 100 players, 1 island, aur sirf 1 winner - ALI.</p>
+    <div class="hero-btns">
+      <button class="btn" onclick="downloadApp()">▶ PLAY WITH ALI</button>
+      <button class="btn-dark" onclick="watchTrailer()">▶ Watch Trailer</button>
+    </div>
+    <div class="stats">
+      <div><b>100M+</b><small>Fans</small></div>
+      <div><b>ALI • OP</b><small>No.1 Player</small></div>
+      <div><b>4.9 ★</b><small>Rating</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="modes">
+  <h2>ALI <span>MODES</span></h2>
+  <p class="sub">Ali ke saath khelo, squad banao aur chicken dinner le jao.</p>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=800&q=80">
+      <div class="card-body"><h3>CLASSIC MODE</h3><p>Erangel, Miramar, Sanhok - ALI ke saath asli battle royale.</p><span class="tag">100 PLAYERS</span> <span class="tag">ALI SQUAD</span></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80">
+      <div class="card-body"><h3>ARENA MODE</h3><p>Fast 4v4 TDM - Sirf ALI ka skill chalega.</p><span class="tag">4v4</span> <span class="tag">FAST ACTION</span></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80">
+      <div class="card-body"><h3>METRO ROYALE</h3><p>Loot, survive aur rich bano ALI ke saath.</p><span class="tag">HARDCORE</span> <span class="tag">LOOT</span></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=800&q=80">
+      <div class="card-body"><h3>ALI ROOM</h3><p>Daily Custom Room - Room ID sirf ALI Gaming pe.</p><span class="tag">CUSTOM ROOM</span> <span class="tag">DAILY</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="download">
+  <div>
+    <h3>JOIN ALI GAMING - 100% FREE</h3>
+    <p>Ali ke squad me join karo. Daily Room, UC Giveaway aur Live Stream.</p>
+  </div>
+  <button onclick="downloadApp()">⬇ JOIN ALI NOW</button>
+</div>
+
+<section class="section" id="rank" style="padding-top:0">
+  <h2>TOP <span>PLAYER - ALI</span></h2>
+  <p class="sub">Pakistan ka No.1 - ALI</p>
+  <table>
+    <tr><th>RANK</th><th>PLAYER</th><th>LEVEL</th><th>KD</th><th>WIN RATE</th></tr>
+    <tr><td><div class="rank">1</div></td><td><b>ALI • OP</b></td><td>Conqueror</td><td>9.99</td><td>45%</td></tr>
+    <tr><td><div class="rank">2</div></td><td><b>STAR • GAMING</b></td><td>Conqueror</td><td>7.91</td><td>28%</td></tr>
+    <tr><td><div class="rank">3</div></td><td><b>MR • KILLER</b></td><td>Ace Master</td><td>6.75</td><td>25%</td></tr>
+  </table>
+</section>
+
+<footer>
+  <b>ALI GAMING</b> - Official Fan Website<br>
+  Fan Made Demo Page For Learning Purpose<br><br>
+  © 2026 ALI GAMING • Made with ❤️ in Pakistan
+</footer>
+
+<script>
+function downloadApp(){ alert("Welcome to ALI GAMING! 🔥 Join ho gaye ho!"); }
+function watchTrailer(){ alert("ALI ka Trailer jaldi aa raha hai! 🔥"); }
+</script>
+
+</body>
+</html>
